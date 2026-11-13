@@ -401,17 +401,6 @@ class GCIRulesIT extends GCIRulesBase {
     }
 
     @Test
-    void testGCI67() {
-        String filePath = "src/main/java/org/greencodeinitiative/creedengo/java/checks/GCI67/IncrementCheck.java";
-        String ruleId = "creedengo-java:GCI67";
-        String ruleMsg = "Use ++i instead of i++";
-        int[] startLines = new int[]{31, 51, 74};
-        int[] endLines = new int[]{31, 51, 74};
-
-        checkIssuesForFile(filePath, ruleId, ruleMsg, startLines, endLines);
-    }
-
-    @Test
     void testGCI82() {
         String filePath = "src/main/java/org/greencodeinitiative/creedengo/java/checks/GCI82/MakeNonReassignedVariablesConstants.java";
         String ruleId = "creedengo-java:GCI82";

@@ -35,7 +35,6 @@ import org.sonarsource.api.sonarlint.SonarLintSide;
 public class JavaCheckRegistrar implements CheckRegistrar {
     static final List<Class<? extends JavaCheck>> ANNOTATED_RULE_CLASSES = List.of(
             ArrayCopyCheck.class,
-            IncrementCheck.class,
             AvoidUsageOfStaticCollections.class,
             AvoidGettingSizeCollectionInLoop.class,
             AvoidRegexPatternNotStatic.class,

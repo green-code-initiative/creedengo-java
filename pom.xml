@@ -84,7 +84,7 @@
         <sonar-packaging.version>1.25.1.3002</sonar-packaging.version>
 
         <!-- Version of creedengo rules specifications implemented by this plugin -->
-        <creedengo-rules-specifications.version>3.2.0</creedengo-rules-specifications.version>
+        <creedengo-rules-specifications.version>3.3.0</creedengo-rules-specifications.version>
 
         <!-- Version of creedengo integration test system -->
         <creedengo-integration-test.version>0.7.0</creedengo-integration-test.version>
@@ -124,7 +124,8 @@
         <!-- <test-it.sonarqube.version>26.2.0.119303</test-it.sonarqube.version> -->
         <!-- <test-it.sonarqube.version>26.6.0.123539</test-it.sonarqube.version> -->
         <!-- <test-it.sonarqube.version>26.7.0.124771</test-it.sonarqube.version> -->
-        <test-it.sonarqube.version>26.9.0.129388</test-it.sonarqube.version>
+        <!-- <test-it.sonarqube.version>26.9.0.129388</test-it.sonarqube.version> -->
+        <test-it.sonarqube.version>26.11.0.134175</test-it.sonarqube.version>
 
         <!-- Version of `sonar-java-plugin` used by integration tests (you can override this value to perform matrix compatibility tests) -->
         <test-it.sonarjava.version>${sonarjava.version}</test-it.sonarjava.version>

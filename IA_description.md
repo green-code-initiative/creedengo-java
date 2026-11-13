@@ -16,7 +16,7 @@ Technical description
 ---
 Important elements of the plugin:
 - the plugin contains a list of rule implementations
-- each rule has a unique rule id (ex: "GCI67")
+- each rule has a unique rule id (ex: "GCI32")
 - each rule is implemented by one class
 - there are one or several unit tests for each rule implementation class, based on resource files containing compliant and/or non-compliant code
 
@@ -28,7 +28,7 @@ Implementation Structure
 ---
 - rule implementations: flat package `org.greencodeinitiative.creedengo.java.checks` (one class per rule, no sub-package)
 - each implementation class has the same code template:
-  - "@Rule" annotation: gives the rule id (ex: `@Rule(key = "GCI67")`)
+  - "@Rule" annotation: gives the rule id (ex: `@Rule(key = "GCI32")`)
     - the rule id (and its metadata: description, severity, tags...) is previously defined in another maven component named "creedengo-rules-specifications" (dependency with classifier `java`)
     - "@DeprecatedRuleKey" annotations keep the former rule keys (ex: repository "ecocode-java" key "EC67", repository "greencodeinitiative-java" key "S67")
     - to enable a rule in the "creedengo way" quality profile, the rule id must be added in the resource file `src/main/resources/org/greencodeinitiative/creedengo/java/creedengo_way_profile.json`
@@ -45,7 +45,7 @@ Implementation Structure
 Unit Tests Implementation Structure
 ---
 Inside the "src/test/java" directory, unit tests are in sub-packages, one per rule:
-`org.greencodeinitiative.creedengo.java.checks.GCIxx` (ex: `checks.GCI67.IncrementCheckTest` tests `checks.IncrementCheck`).
+`org.greencodeinitiative.creedengo.java.checks.GCIxx` (ex: `checks.GCI32.InitializeBufferWithAppropriateSizeTest` tests `checks.InitializeBufferWithAppropriateSize`).
 Plugin-level tests (JavaPluginTest, JavaRulesDefinitionTest, JavaCheckRegistrarTest, JavaCreedengoWayProfileTest) are in `org.greencodeinitiative.creedengo.java`.
 
 Each rule unit test class has the same code template:
@@ -87,7 +87,7 @@ Here is the process (run by maven-failsafe-plugin with `./mvnw verify`):
 - compare the result with the expectations described in each test method
 
 Each test method describes the elements to check in the analysis result:
-- the relative path of the resource file inside the test project (ex: "src/main/java/org/greencodeinitiative/creedengo/java/checks/GCI67/IncrementCheck.java")
+- the relative path of the resource file inside the test project (ex: "src/main/java/org/greencodeinitiative/creedengo/java/checks/GCI32/InitializeBufferWithAppropriateSize.java")
 - the complete rule id, made of 2 parts: the repository key ("creedengo-java") and the rule id (ex: "creedengo-java:GCI2")
 - the rule error message
 - the lines where issues should be raised: 2 arrays of the same size with the start line and the end line of each issue (empty arrays when no issue is expected)

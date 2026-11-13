@@ -72,9 +72,9 @@ class JavaRulesDefinitionTest {
 
     @Test
     void assertRuleProperties() {
-        Rule rule = repository.rule("GCI67");
+        Rule rule = repository.rule("GCI32");
         assertThat(rule).isNotNull();
-        assertThat(rule.name()).isEqualTo("Use ++i instead of i++");
+        assertThat(rule.name()).isEqualTo("Initialize builder/buffer with the appropriate size");
         assertThat(rule.debtRemediationFunction().type()).isEqualTo(Type.CONSTANT_ISSUE);
         assertThat(rule.type()).isEqualTo(RuleType.CODE_SMELL);
     }
