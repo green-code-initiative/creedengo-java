@@ -24,41 +24,41 @@ import org.sonar.java.checks.verifier.CheckVerifier;
 class OptimizeReadFileExceptionCheckTest {
 
     @Test
-    void test() {
+    void testTryCatchFileNotFoundExceptionUseCase() {
         CheckVerifier.newVerifier()
-                .onFile(System.getProperty("testfiles.path") + "/GCI28/OptimizeReadFileExceptionCheck.java")
+                .onFile(System.getProperty("testfiles.path") + "/GCI28OptimizeReadFileException/TryCatchFileNotFoundExceptionUseCase.java")
                 .withCheck(new OptimizeReadFileExceptions())
                 .verifyIssues();
     }
 
     @Test
-    void test2() {
+    void testTryWithRessourceFileNotFoundExceptionUseCase() {
         CheckVerifier.newVerifier()
-                .onFile(System.getProperty("testfiles.path") + "/GCI28/OptimizeReadFileExceptionCheck2.java")
+                .onFile(System.getProperty("testfiles.path") + "/GCI28OptimizeReadFileException/TryWithRessourceFileNotFoundExceptionUseCase.java")
                 .withCheck(new OptimizeReadFileExceptions())
                 .verifyIssues();
     }
 
     @Test
-    void test3() {
+    void testTryWithRessourceIOExceptionUseCase() {
         CheckVerifier.newVerifier()
-                .onFile(System.getProperty("testfiles.path") + "/GCI28/OptimizeReadFileExceptionCheck3.java")
+                .onFile(System.getProperty("testfiles.path") + "/GCI28OptimizeReadFileException/TryWithRessourceIOExceptionUseCase.java")
                 .withCheck(new OptimizeReadFileExceptions())
                 .verifyIssues();
     }
 
     @Test
-    void test4() {
+    void testTryWithRessourceExceptionUseCase() {
         CheckVerifier.newVerifier()
-                .onFile(System.getProperty("testfiles.path") + "/GCI28/OptimizeReadFileExceptionCheck4.java")
+                .onFile(System.getProperty("testfiles.path") + "/GCI28OptimizeReadFileException/TryWithRessourceExceptionUseCase.java")
                 .withCheck(new OptimizeReadFileExceptions())
                 .verifyIssues();
     }
 
     @Test
-    void test5() {
+    void testTryWithRessourceThrowableUseCase() {
         CheckVerifier.newVerifier()
-                .onFile(System.getProperty("testfiles.path") + "/GCI28/OptimizeReadFileExceptionCheck5.java")
+                .onFile(System.getProperty("testfiles.path") + "/GCI28OptimizeReadFileException/TryWithRessourceThrowableUseCase.java")
                 .withCheck(new OptimizeReadFileExceptions())
                 .verifyIssues();
     }

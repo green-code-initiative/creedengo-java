@@ -522,28 +522,13 @@ class GCIRulesIT extends GCIRulesBase {
     }
 
     @Test
-    void testGCI28() {
+    void testGCI28_TryCatchFileNotFoundExceptionUseCase() {
 
-        String filePath = "src/main/java/org/greencodeinitiative/creedengo/java/checks/GCI28/OptimizeReadFileExceptionCheck.java";
+        String filePath = "src/main/java/org/greencodeinitiative/creedengo/java/checks/GCI28OptimizeReadFileException/TryCatchFileNotFoundExceptionUseCase.java";
 
-        int[] startLines = new int[]{34};
+        int[] startLines = new int[]{33};
 
-        int[] endLines = new int[]{34};
-
-        String ruleId = "creedengo-java:GCI28";
-        String ruleMsg = "Optimize Read File Exceptions";
-
-        checkIssuesForFile(filePath, ruleId, ruleMsg, startLines, endLines);
-    }
-
-    @Test
-    void testGCI28_2() {
-
-        String filePath = "src/main/java/org/greencodeinitiative/creedengo/java/checks/GCI28/OptimizeReadFileExceptionCheck2.java";
-
-        int[] startLines = new int[]{32};
-
-        int[] endLines = new int[]{32};
+        int[] endLines = new int[]{33};
 
         String ruleId = "creedengo-java:GCI28";
         String ruleMsg = "Optimize Read File Exceptions";
@@ -552,24 +537,9 @@ class GCIRulesIT extends GCIRulesBase {
     }
 
     @Test
-    void testGCI28_3() {
+    void testGCI28_TryWithRessourceFileNotFoundExceptionUseCase() {
 
-        String filePath = "src/main/java/org/greencodeinitiative/creedengo/java/checks/GCI28/OptimizeReadFileExceptionCheck3.java";
-
-        int[] startLines = new int[]{32};
-
-        int[] endLines = new int[]{32};
-
-        String ruleId = "creedengo-java:GCI28";
-        String ruleMsg = "Optimize Read File Exceptions";
-
-        checkIssuesForFile(filePath, ruleId, ruleMsg, startLines, endLines);
-    }
-
-    @Test
-    void testGCI28_4() {
-
-        String filePath = "src/main/java/org/greencodeinitiative/creedengo/java/checks/GCI28/OptimizeReadFileExceptionCheck4.java";
+        String filePath = "src/main/java/org/greencodeinitiative/creedengo/java/checks/GCI28OptimizeReadFileException/TryWithRessourceFileNotFoundExceptionUseCase.java";
 
         int[] startLines = new int[]{31};
 
@@ -582,13 +552,43 @@ class GCIRulesIT extends GCIRulesBase {
     }
 
     @Test
-    void testGCI28_5() {
+    void testGCI28_TryWithRessourceIOExceptionUseCase() {
 
-        String filePath = "src/main/java/org/greencodeinitiative/creedengo/java/checks/GCI28/OptimizeReadFileExceptionCheck5.java";
+        String filePath = "src/main/java/org/greencodeinitiative/creedengo/java/checks/GCI28OptimizeReadFileException/TryWithRessourceIOExceptionUseCase.java";
 
         int[] startLines = new int[]{31};
 
         int[] endLines = new int[]{31};
+
+        String ruleId = "creedengo-java:GCI28";
+        String ruleMsg = "Optimize Read File Exceptions";
+
+        checkIssuesForFile(filePath, ruleId, ruleMsg, startLines, endLines);
+    }
+
+    @Test
+    void testGCI28_TryWithRessourceExceptionUseCase() {
+
+        String filePath = "src/main/java/org/greencodeinitiative/creedengo/java/checks/GCI28OptimizeReadFileException/TryWithRessourceExceptionUseCase.java";
+
+        int[] startLines = new int[]{30};
+
+        int[] endLines = new int[]{30};
+
+        String ruleId = "creedengo-java:GCI28";
+        String ruleMsg = "Optimize Read File Exceptions";
+
+        checkIssuesForFile(filePath, ruleId, ruleMsg, startLines, endLines);
+    }
+
+    @Test
+    void testGCI28_TryWithRessourceThrowableUseCase() {
+
+        String filePath = "src/main/java/org/greencodeinitiative/creedengo/java/checks/GCI28OptimizeReadFileException/TryWithRessourceThrowableUseCase.java";
+
+        int[] startLines = new int[]{30};
+
+        int[] endLines = new int[]{30};
 
         String ruleId = "creedengo-java:GCI28";
         String ruleMsg = "Optimize Read File Exceptions";

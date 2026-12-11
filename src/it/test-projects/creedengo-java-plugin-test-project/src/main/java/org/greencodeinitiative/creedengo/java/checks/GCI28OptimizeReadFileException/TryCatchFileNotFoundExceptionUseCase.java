@@ -15,25 +15,27 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
-package org.greencodeinitiative.creedengo.java.checks;
+package org.greencodeinitiative.creedengo.java.checks.GCI28OptimizeReadFileException;
 
-import java.util.Arrays;
-import java.util.List;
 import java.io.FileInputStream;
 import java.io.InputStream;
 import java.io.FileNotFoundException;
 
-class ReadFile2 {
-    ReadFile2(ReadFile2 readFile) {
-    }
+class TryCatchFileNotFoundExceptionUseCase {
+	
+	TryCatchFileNotFoundExceptionUseCase() {
+	}
 
-    public void readPreferences(String filename) throws Exception {
-        //...
-        try (InputStream in = new FileInputStream(filename)) { // Noncompliant {{Optimize Read File Exceptions}}
-            System.out.println("my log");
-        } catch (FileNotFoundException e) {
-            System.out.println(e);
-        }
-        //...
-    }
+	public InputStream readPreferences(final String filename) {
+		//...
+		InputStream in = null;
+		try {
+			in = new FileInputStream(filename); // Noncompliant {{Optimize Read File Exceptions}}
+		} catch (FileNotFoundException e) {
+			System.out.println(e);
+		}
+		//...
+
+		return in;
+	}
 }
