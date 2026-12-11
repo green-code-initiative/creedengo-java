@@ -25,7 +25,7 @@ class TryWithRessourceIOExceptionUseCase {
     TryWithRessourceIOExceptionUseCase() {
     }
 
-    public String readPreferencesfinal String filename) {
+    public String readPreferences(final String filename) {
         String res = "myStr";
         //...
         try (final InputStream in = new FileInputStream(filename)) { // Noncompliant {{Optimize Read File Exceptions}}
