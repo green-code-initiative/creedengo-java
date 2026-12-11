@@ -25,10 +25,10 @@ class TryWithRessourceFileNotFoundExceptionUseCase {
     TryWithRessourceFileNotFoundExceptionUseCase() {
     }
 
-    public String readPreferences(String filename) throws Exception {
+    public String readPreferences(final String filename) throws Exception {
         String res = "myStr";
         //...
-        try (InputStream in = new FileInputStream(filename)) { // Noncompliant {{Optimize Read File Exceptions}}
+        try (final InputStream in = new FileInputStream(filename)) { // Noncompliant {{Optimize Read File Exceptions}}
             System.out.println("my log");
             res = "myStr2";
         } catch (FileNotFoundException e) {

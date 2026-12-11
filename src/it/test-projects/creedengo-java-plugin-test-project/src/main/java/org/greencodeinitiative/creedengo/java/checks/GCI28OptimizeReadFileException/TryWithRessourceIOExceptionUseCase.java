@@ -25,10 +25,10 @@ class TryWithRessourceIOExceptionUseCase {
     TryWithRessourceIOExceptionUseCase() {
     }
 
-    public String readPreferences(String filename) {
+    public String readPreferencesfinal String filename) {
         String res = "myStr";
         //...
-        try (InputStream in = new FileInputStream(filename)) { // Noncompliant {{Optimize Read File Exceptions}}
+        try (final InputStream in = new FileInputStream(filename)) { // Noncompliant {{Optimize Read File Exceptions}}
             System.out.println("my log");
             res = "myStr2";
         } catch (IOException e) {
