@@ -27,11 +27,11 @@ public class AvoidRegexPatternNotStaticValid4 {
         return "foo";
     }
 
-    public boolean regexFromParameter(String codeEpj) {
+    public boolean regexFromParameter(String inputRegex) {
         // Compliant : the regex is built from a parameter, it cannot be extracted into a static Pattern
-        final Pattern pattern = Pattern.compile("\"codeEpj\"\\s*:\\s" + codeEpj + ",");
-        final Pattern pattern2 = Pattern.compile(codeEpj); // Compliant : the regex is a parameter
-        final Pattern pattern3 = Pattern.compile(codeEpj, Pattern.CASE_INSENSITIVE); // Compliant : same, with flags
+        final Pattern pattern = Pattern.compile("\"key\"\\s*:\\s" + inputRegex + ",");
+        final Pattern pattern2 = Pattern.compile(inputRegex); // Compliant : the regex is a parameter
+        final Pattern pattern3 = Pattern.compile(inputRegex, Pattern.CASE_INSENSITIVE); // Compliant : same, with flags
         return pattern.matcher("foo").find() && pattern2.matcher("foo").find() && pattern3.matcher("foo").find();
     }
 
@@ -53,16 +53,16 @@ public class AvoidRegexPatternNotStaticValid4 {
         return pattern.matcher("foo").find();
     }
 
-    public boolean regexFromNonConstantFinalLocalVariable(final String codeEpj) {
+    public boolean regexFromNonConstantFinalLocalVariable(final String inputRegex) {
         final String regex = buildRegex();
         final Pattern pattern = Pattern.compile(regex); // Compliant : the initializer is computed at runtime
-        final Pattern pattern2 = Pattern.compile(codeEpj); // Compliant : a final parameter is not a constant variable
+        final Pattern pattern2 = Pattern.compile(inputRegex); // Compliant : a final parameter is not a constant variable
         final String regex3;
         regex3 = "foo";
         final Pattern pattern3 = Pattern.compile(regex3); // Compliant : not initialized at its declaration
         String regex4 = "foo";
         final Pattern pattern4 = Pattern.compile(regex4); // Compliant : the local variable is not final
-        final Pattern pattern5 = Pattern.compile((codeEpj)); // Compliant : parentheses do not make a parameter constant
+        final Pattern pattern5 = Pattern.compile((inputRegex)); // Compliant : parentheses do not make a parameter constant
         return pattern.matcher("foo").find()
             && pattern2.matcher("foo").find()
             && pattern3.matcher("foo").find()
@@ -70,9 +70,9 @@ public class AvoidRegexPatternNotStaticValid4 {
             && pattern5.matcher("foo").find();
     }
 
-    public boolean regexNestedInAnotherCall(String codeEpj) {
+    public boolean regexNestedInAnotherCall(String inputRegex) {
         // Compliant : neither the outer call nor the nested one uses a compile-time constant
-        return Pattern.compile(codeEpj, Pattern.compile(codeEpj).flags()).matcher("foo").find();
+        return Pattern.compile(inputRegex, Pattern.compile(inputRegex).flags()).matcher("foo").find();
     }
 
     public boolean regexFromTransitiveFinalLocalVariable() {
