@@ -62,10 +62,12 @@ public class AvoidRegexPatternNotStaticValid4 {
         final Pattern pattern3 = Pattern.compile(regex3); // Compliant : not initialized at its declaration
         String regex4 = "foo";
         final Pattern pattern4 = Pattern.compile(regex4); // Compliant : the local variable is not final
+        final Pattern pattern5 = Pattern.compile((codeEpj)); // Compliant : parentheses do not make a parameter constant
         return pattern.matcher("foo").find()
             && pattern2.matcher("foo").find()
             && pattern3.matcher("foo").find()
-            && pattern4.matcher("foo").find();
+            && pattern4.matcher("foo").find()
+            && pattern5.matcher("foo").find();
     }
 
     public boolean regexNestedInAnotherCall(String codeEpj) {

@@ -68,9 +68,11 @@ public class AvoidRegexPatternNotStatic {
         final Pattern pattern2 = Pattern.compile(regex2); // Noncompliant {{Avoid using Pattern.compile() in a non-static context.}}
         final Pattern pattern3 = Pattern.compile(regex3); // Noncompliant {{Avoid using Pattern.compile() in a non-static context.}}
         final Pattern pattern4 = Pattern.compile(regex, Pattern.CASE_INSENSITIVE); // Noncompliant {{Avoid using Pattern.compile() in a non-static context.}}
+        final Pattern pattern5 = Pattern.compile((regex)); // Noncompliant {{Avoid using Pattern.compile() in a non-static context.}}
         return pattern.matcher("foo").find()
             && pattern2.matcher("foo").find()
             && pattern3.matcher("foo").find()
-            && pattern4.matcher("foo").find();
+            && pattern4.matcher("foo").find()
+            && pattern5.matcher("foo").find();
     }
 }

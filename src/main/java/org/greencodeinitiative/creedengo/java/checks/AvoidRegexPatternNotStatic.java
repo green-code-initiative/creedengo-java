@@ -33,6 +33,7 @@ import org.sonar.plugins.java.api.tree.ExpressionTree;
 import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.MethodInvocationTree;
 import org.sonar.plugins.java.api.tree.MethodTree;
+import org.sonar.plugins.java.api.tree.ParenthesizedTree;
 import org.sonar.plugins.java.api.tree.Tree;
 import org.sonar.plugins.java.api.tree.VariableTree;
 import org.sonarsource.analyzer.commons.annotations.DeprecatedRuleKey;
@@ -111,11 +112,15 @@ public class AvoidRegexPatternNotStatic extends IssuableSubscriptionVisitor {
          * delegates to the semantic API. That transitive case is therefore knowingly left unreported.
          */
         private boolean isConstantLocalVariable(ExpressionTree regex) {
-            if (!regex.is(Tree.Kind.IDENTIFIER)) {
+            // asConstant sees through parentheses, so this complement has to as well, otherwise
+            // Pattern.compile((regex)) would be missed while Pattern.compile(("foo")) is reported.
+            final ExpressionTree identifier = skipParentheses(regex);
+
+            if (!identifier.is(Tree.Kind.IDENTIFIER)) {
                 return false;
             }
 
-            final Symbol symbol = ((IdentifierTree) regex).symbol();
+            final Symbol symbol = ((IdentifierTree) identifier).symbol();
 
             if (!symbol.isVariableSymbol() || !symbol.isLocalVariable() || !symbol.isFinal()) {
                 return false;
@@ -132,6 +137,16 @@ public class AvoidRegexPatternNotStatic extends IssuableSubscriptionVisitor {
             final ExpressionTree initializer = ((VariableTree) declaration).initializer();
 
             return initializer != null && initializer.asConstant(String.class).isPresent();
+        }
+
+        private ExpressionTree skipParentheses(ExpressionTree expression) {
+            ExpressionTree unwrapped = expression;
+
+            while (unwrapped.is(Tree.Kind.PARENTHESIZED_EXPRESSION)) {
+                unwrapped = ((ParenthesizedTree) unwrapped).expression();
+            }
+
+            return unwrapped;
         }
 
     }

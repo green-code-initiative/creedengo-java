@@ -228,8 +228,8 @@ class GCIRulesIT extends GCIRulesBase {
     void testGCI77_invalid() {
 
         String filePath = "src/main/java/org/greencodeinitiative/creedengo/java/checks/GCI77/AvoidRegexPatternNotStatic.java";
-        int[] startLines = new int[]{27, 28, 29, 30, 31, 32, 33, 35, 48, 53, 58, 59, 67, 68, 69, 70};
-        int[] endLines = new int[]{27, 28, 29, 30, 31, 32, 33, 36, 48, 53, 59, 59, 67, 68, 69, 70};
+        int[] startLines = new int[]{27, 28, 29, 30, 31, 32, 33, 35, 48, 53, 58, 59, 67, 68, 69, 70, 71};
+        int[] endLines = new int[]{27, 28, 29, 30, 31, 32, 33, 36, 48, 53, 59, 59, 67, 68, 69, 70, 71};
         String ruleId = "creedengo-java:GCI77";
         String ruleMsg = "Avoid using Pattern.compile() in a non-static context.";
 
