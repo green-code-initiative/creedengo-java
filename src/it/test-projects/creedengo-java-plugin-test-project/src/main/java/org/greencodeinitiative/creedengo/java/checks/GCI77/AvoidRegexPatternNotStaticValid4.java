@@ -68,6 +68,11 @@ public class AvoidRegexPatternNotStaticValid4 {
             && pattern4.matcher("foo").find();
     }
 
+    public boolean regexNestedInAnotherCall(String codeEpj) {
+        // Compliant : neither the outer call nor the nested one uses a compile-time constant
+        return Pattern.compile(codeEpj, Pattern.compile(codeEpj).flags()).matcher("foo").find();
+    }
+
     public boolean regexFromTransitiveFinalLocalVariable() {
         final String prefix = "foo";
         final String regex = prefix + "bar";

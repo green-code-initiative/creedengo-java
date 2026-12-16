@@ -74,9 +74,12 @@ public class AvoidRegexPatternNotStatic extends IssuableSubscriptionVisitor {
         public void visitMethodInvocation(@Nonnull MethodInvocationTree tree) {
             if (PATTERN_COMPILE.matches(tree) && isConstantRegex(tree.arguments())) {
                 reportIssue(tree, MESSAGE_RULE);
-            } else {
-                super.visitMethodInvocation(tree);
             }
+
+            // The subtree is always walked, reported call included: a reported Pattern.compile()
+            // can hold another one, typically in its flags argument, and stopping at the outer
+            // call would silently drop the inner issue.
+            super.visitMethodInvocation(tree);
         }
 
         /**

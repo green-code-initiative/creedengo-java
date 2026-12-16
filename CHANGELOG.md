@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#197](https://github.com/green-code-initiative/creedengo-java/issues/197) GCI67 : deletion of deprecated java rule (IncrementCheck)
 - [#3](https://github.com/green-code-initiative/creedengo-java/issues/3) GCI77 - reduce false positives: `Pattern.compile()` is no longer flagged when the regex is not a compile-time constant (built from a parameter, a variable or a method call), since such a pattern cannot be extracted into a `static final Pattern`
 - [#3](https://github.com/green-code-initiative/creedengo-java/issues/3) GCI77 - reduce false negatives: `Pattern.compile()` is flagged again when the regex is a `final` local variable initialized with a compile-time constant, such a variable being a constant variable in the JLS sense and the pattern remaining extractable into a `static final Pattern`
+- [#3](https://github.com/green-code-initiative/creedengo-java/issues/3) GCI77 - reduce false negatives: a `Pattern.compile()` nested inside another reported `Pattern.compile()` is now reported too, the subtree of a reported call being walked instead of skipped
+- [#3](https://github.com/green-code-initiative/creedengo-java/issues/3) GCI77 - add non-regression tests on the two-argument `Pattern.compile(String, int)` overload and on a `Pattern.compile()` nested in another call
 
 ### Deleted
 
