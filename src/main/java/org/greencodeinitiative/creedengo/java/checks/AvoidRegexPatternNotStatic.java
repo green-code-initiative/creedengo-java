@@ -28,7 +28,6 @@ import org.sonar.plugins.java.api.IssuableSubscriptionVisitor;
 import org.sonar.plugins.java.api.semantic.MethodMatchers;
 import org.sonar.plugins.java.api.tree.Arguments;
 import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
-import org.sonar.plugins.java.api.tree.BinaryExpressionTree;
 import org.sonar.plugins.java.api.tree.MethodInvocationTree;
 import org.sonar.plugins.java.api.tree.MethodTree;
 import org.sonar.plugins.java.api.tree.Tree;
@@ -69,25 +68,21 @@ public class AvoidRegexPatternNotStatic extends IssuableSubscriptionVisitor {
 
         @Override
         public void visitMethodInvocation(@Nonnull MethodInvocationTree tree) {
-            Arguments arguments = tree.arguments();
-            boolean isArgumentStringLiteral = !arguments.isEmpty() && isStringLiteralOrConcatenation(arguments.get(0));
-            if (PATTERN_COMPILE.matches(tree) && isArgumentStringLiteral) {
+            if (PATTERN_COMPILE.matches(tree) && isConstantRegex(tree.arguments())) {
                 reportIssue(tree, MESSAGE_RULE);
             } else {
                 super.visitMethodInvocation(tree);
             }
         }
 
-        private boolean isStringLiteralOrConcatenation(Tree tree) {
-            if (tree.is(Tree.Kind.STRING_LITERAL)) {
-                return true;
-            }
-            if (tree.is(Tree.Kind.PLUS)) {
-                BinaryExpressionTree binaryExpr = (BinaryExpressionTree) tree;
-                return isStringLiteralOrConcatenation(binaryExpr.leftOperand())
-                        && isStringLiteralOrConcatenation(binaryExpr.rightOperand());
-            }
-            return false;
+        /**
+         * A regex is worth extracting into a static {@link Pattern} only when it is known at compile
+         * time. {@code asConstant} resolves string literals, text blocks, constant fields and any
+         * concatenation of those, while returning empty as soon as the regex depends on a parameter,
+         * a variable or a method call (see issue #3).
+         */
+        private boolean isConstantRegex(Arguments arguments) {
+            return !arguments.isEmpty() && arguments.get(0).asConstant(String.class).isPresent();
         }
 
     }

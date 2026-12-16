@@ -19,10 +19,12 @@ package org.greencodeinitiative.creedengo.java.checks;
 
 import java.util.regex.Pattern;
 
-public class ValidParamRegexPattern {
+public class AvoidRegexPatternNotStaticValid4 {
 
-    public void epjPatternWithParam(String codeEpj) {
-        final Pattern pattern = Pattern.compile("\"codeEpj\"\\s*:\\s" + codeEpj + ","); // Compliant - Pattern is used with a parameter
-        final Pattern pattern2 = Pattern.compile(codeEpj); // Compliant - Pattern is used with a parameter
+    public boolean foo(String codeEpj) {
+        // Compliant : the regex is built from a parameter, it cannot be extracted into a static Pattern
+        final Pattern pattern = Pattern.compile("\"codeEpj\"\\s*:\\s" + codeEpj + ",");
+        final Pattern pattern2 = Pattern.compile(codeEpj); // Compliant : the regex is a parameter
+        return pattern.matcher("foo").find() && pattern2.matcher("foo").find();
     }
 }

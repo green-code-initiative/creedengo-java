@@ -37,7 +37,8 @@ class AvoidRegexPatternNotStaticTest {
                 .onFiles(
                         System.getProperty("testfiles.path") + "/GCI77/AvoidRegexPatternNotStaticValid1.java",
                         System.getProperty("testfiles.path") + "/GCI77/AvoidRegexPatternNotStaticValid2.java",
-                        System.getProperty("testfiles.path") + "/GCI77/AvoidRegexPatternNotStaticValid3.java"
+                        System.getProperty("testfiles.path") + "/GCI77/AvoidRegexPatternNotStaticValid3.java",
+                        System.getProperty("testfiles.path") + "/GCI77/AvoidRegexPatternNotStaticValid4.java"
                 )
                 .withCheck(new AvoidRegexPatternNotStatic())
                 .verifyNoIssues();
