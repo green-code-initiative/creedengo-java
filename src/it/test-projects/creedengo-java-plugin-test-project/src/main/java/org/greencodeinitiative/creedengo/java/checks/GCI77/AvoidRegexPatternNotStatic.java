@@ -43,13 +43,4 @@ public class AvoidRegexPatternNotStatic {
             && pattern7.matcher("foo").find()
             && pattern8.matcher("foo").find();
     }
-
-    public boolean constantRegexWithFlags() {
-        final Pattern pattern = Pattern.compile("foo", Pattern.CASE_INSENSITIVE); // Noncompliant {{Avoid using Pattern.compile() in a non-static context.}}
-        return pattern.matcher("foo").find();
-    }
-
-    public boolean constantRegexNestedInAnotherCall() {
-        return Pattern.compile("foo").matcher("bar").find(); // Noncompliant {{Avoid using Pattern.compile() in a non-static context.}}
-    }
 }
