@@ -21,10 +21,44 @@ import java.util.regex.Pattern;
 
 public class AvoidRegexPatternNotStaticValid4 {
 
-    public boolean foo(String codeEpj) {
+    private static final String REGEX_CONSTANT = "foo";
+
+    private String buildRegex() {
+        return "foo";
+    }
+
+    public boolean regexFromParameter(String codeEpj) {
         // Compliant : the regex is built from a parameter, it cannot be extracted into a static Pattern
         final Pattern pattern = Pattern.compile("\"codeEpj\"\\s*:\\s" + codeEpj + ",");
         final Pattern pattern2 = Pattern.compile(codeEpj); // Compliant : the regex is a parameter
+        final Pattern pattern3 = Pattern.compile(codeEpj, Pattern.CASE_INSENSITIVE); // Compliant : same, with flags
+        return pattern.matcher("foo").find() && pattern2.matcher("foo").find() && pattern3.matcher("foo").find();
+    }
+
+    public boolean regexFromMethodCall() {
+        final Pattern pattern = Pattern.compile(buildRegex()); // Compliant : the regex is computed at runtime
+        final Pattern pattern2 = Pattern.compile(REGEX_CONSTANT + buildRegex()); // Compliant : one operand is computed
         return pattern.matcher("foo").find() && pattern2.matcher("foo").find();
+    }
+
+    public boolean regexFromTernary(boolean flag) {
+        final Pattern pattern = Pattern.compile(flag ? "foo" : "bar"); // Compliant : not a compile-time constant
+        return pattern.matcher("foo").find();
+    }
+
+    public boolean regexFromReassignedLocalVariable() {
+        String regex = "foo";
+        regex = regex + "bar";
+        final Pattern pattern = Pattern.compile(regex); // Compliant : the local variable is reassigned
+        return pattern.matcher("foo").find();
+    }
+
+    public boolean regexFromFinalLocalVariable() {
+        final String regex = "foo";
+        // Known limitation : a final local variable is a constant variable in the JLS sense, but
+        // ExpressionTree#asConstant does not resolve it, so no issue is reported here even though
+        // the pattern could be extracted into a static final Pattern.
+        final Pattern pattern = Pattern.compile(regex);
+        return pattern.matcher("foo").find();
     }
 }

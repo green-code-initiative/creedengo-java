@@ -23,7 +23,7 @@ public class AvoidRegexPatternNotStatic {
 
     private static final String REGEX_CONSTANT = "foo";
 
-    public boolean foo() {
+    public boolean constantRegex() {
         final Pattern pattern = Pattern.compile("foo"); // Noncompliant {{Avoid using Pattern.compile() in a non-static context.}}
         final Pattern pattern2 = Pattern.compile("foo" + "bar"); // Noncompliant {{Avoid using Pattern.compile() in a non-static context.}}
         final Pattern pattern3 = Pattern.compile("foo" + "bar" + "baz"); // Noncompliant {{Avoid using Pattern.compile() in a non-static context.}}
@@ -42,5 +42,14 @@ public class AvoidRegexPatternNotStatic {
             && pattern6.matcher("foo").find()
             && pattern7.matcher("foo").find()
             && pattern8.matcher("foo").find();
+    }
+
+    public boolean constantRegexWithFlags() {
+        final Pattern pattern = Pattern.compile("foo", Pattern.CASE_INSENSITIVE); // Noncompliant {{Avoid using Pattern.compile() in a non-static context.}}
+        return pattern.matcher("foo").find();
+    }
+
+    public boolean constantRegexNestedInAnotherCall() {
+        return Pattern.compile("foo").matcher("bar").find(); // Noncompliant {{Avoid using Pattern.compile() in a non-static context.}}
     }
 }
