@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#125](https://github.com/green-code-initiative/creedengo-java/issues/125) GCI82 : fix false positive on variables initialized from a field (extracted from #194)
 - [#125](https://github.com/green-code-initiative/creedengo-java/issues/125) GCI82 : add non-regression tests on enums (extracted from #194)
 - [#197](https://github.com/green-code-initiative/creedengo-java/issues/197) GCI67 : deletion of deprecated java rule (IncrementCheck)
+- [#3](https://github.com/green-code-initiative/creedengo-java/issues/3) Improvement: pattern declaration not only in a static way
 
 ### Deleted
 
