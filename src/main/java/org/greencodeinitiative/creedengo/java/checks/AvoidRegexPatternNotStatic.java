@@ -26,11 +26,16 @@ import javax.annotation.Nonnull;
 import org.sonar.check.Rule;
 import org.sonar.plugins.java.api.IssuableSubscriptionVisitor;
 import org.sonar.plugins.java.api.semantic.MethodMatchers;
+import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.tree.Arguments;
 import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
+import org.sonar.plugins.java.api.tree.ExpressionTree;
+import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.MethodInvocationTree;
 import org.sonar.plugins.java.api.tree.MethodTree;
+import org.sonar.plugins.java.api.tree.ParenthesizedTree;
 import org.sonar.plugins.java.api.tree.Tree;
+import org.sonar.plugins.java.api.tree.VariableTree;
 import org.sonarsource.analyzer.commons.annotations.DeprecatedRuleKey;
 
 @Rule(key = "GCI77")
@@ -70,14 +75,73 @@ public class AvoidRegexPatternNotStatic extends IssuableSubscriptionVisitor {
         public void visitMethodInvocation(@Nonnull MethodInvocationTree tree) {
             if (PATTERN_COMPILE.matches(tree) && isConstantRegex(tree.arguments())) {
                 reportIssue(tree, MESSAGE_RULE);
-            } else {
-                super.visitMethodInvocation(tree);
             }
+
+            // The subtree is always walked, reported call included: a reported Pattern.compile()
+            // can hold another one, typically in its flags argument, and stopping at the outer
+            // call would silently drop the inner issue.
+            super.visitMethodInvocation(tree);
         }
 
         // An empty result can also mean that SonarJava does not resolve this form of constant.
         private boolean isConstantRegex(Arguments arguments) {
-            return !arguments.isEmpty() && arguments.get(0).asConstant(String.class).isPresent();
+            if (arguments.isEmpty()) {
+                return false;
+            }
+
+            final ExpressionTree regex = arguments.get(0);
+
+            return regex.asConstant(String.class).isPresent() || isConstantLocalVariable(regex);
+        }
+
+        /**
+         * Covers the single case {@code asConstant} leaves out: a {@code final} local variable
+         * initialized with a compile-time constant. Such a variable is a <em>constant variable</em>
+         * in the JLS sense, so the pattern can be extracted into a {@code static final} field, but
+         * {@code asConstant} only resolves fields and does not look at local variable declarations.
+         * <p>
+         * The initializer is deliberately evaluated with {@code asConstant} and nothing else: the
+         * resolution is applied once, to the argument itself, and is not repeated on the identifiers
+         * the initializer may contain. Folding {@code final String b = a + "y";} would mean
+         * re-implementing constant expression evaluation by hand, which is exactly what this check
+         * delegates to the semantic API. That transitive case is therefore knowingly left unreported.
+         */
+        private boolean isConstantLocalVariable(ExpressionTree regex) {
+            // asConstant sees through parentheses, so this complement has to as well, otherwise
+            // Pattern.compile((regex)) would be missed while Pattern.compile(("foo")) is reported.
+            final ExpressionTree identifier = skipParentheses(regex);
+
+            if (!identifier.is(Tree.Kind.IDENTIFIER)) {
+                return false;
+            }
+
+            final Symbol symbol = ((IdentifierTree) identifier).symbol();
+
+            if (!symbol.isVariableSymbol() || !symbol.isLocalVariable() || !symbol.isFinal()) {
+                return false;
+            }
+
+            // Null when the variable is declared outside the file being analyzed.
+            final Tree declaration = symbol.declaration();
+
+            if (!(declaration instanceof VariableTree)) {
+                return false;
+            }
+
+            // Null for a variable assigned after its declaration, or for a loop or lambda parameter.
+            final ExpressionTree initializer = ((VariableTree) declaration).initializer();
+
+            return initializer != null && initializer.asConstant(String.class).isPresent();
+        }
+
+        private ExpressionTree skipParentheses(ExpressionTree expression) {
+            ExpressionTree unwrapped = expression;
+
+            while (unwrapped.is(Tree.Kind.PARENTHESIZED_EXPRESSION)) {
+                unwrapped = ((ParenthesizedTree) unwrapped).expression();
+            }
+
+            return unwrapped;
         }
 
     }
