@@ -21,8 +21,26 @@ import java.util.regex.Pattern;
 
 public class AvoidRegexPatternNotStatic {
 
-    public boolean foo() {
+    private static final String REGEX_CONSTANT = "foo";
+
+    public boolean constantRegex() {
         final Pattern pattern = Pattern.compile("foo"); // Noncompliant {{Avoid using Pattern.compile() in a non-static context.}}
-        return pattern.matcher("foo").find();
+        final Pattern pattern2 = Pattern.compile("foo" + "bar"); // Noncompliant {{Avoid using Pattern.compile() in a non-static context.}}
+        final Pattern pattern3 = Pattern.compile("foo" + "bar" + "baz"); // Noncompliant {{Avoid using Pattern.compile() in a non-static context.}}
+        final Pattern pattern4 = Pattern.compile(REGEX_CONSTANT); // Noncompliant {{Avoid using Pattern.compile() in a non-static context.}}
+        final Pattern pattern5 = Pattern.compile(REGEX_CONSTANT + "bar"); // Noncompliant {{Avoid using Pattern.compile() in a non-static context.}}
+        final Pattern pattern6 = Pattern.compile("foo" + 1); // Noncompliant {{Avoid using Pattern.compile() in a non-static context.}}
+        final Pattern pattern7 = Pattern.compile(("foo")); // Noncompliant {{Avoid using Pattern.compile() in a non-static context.}}
+        // Noncompliant@+1 {{Avoid using Pattern.compile() in a non-static context.}}
+        final Pattern pattern8 = Pattern.compile("""
+                foo""");
+        return pattern.matcher("foo").find()
+            && pattern2.matcher("foo").find()
+            && pattern3.matcher("foo").find()
+            && pattern4.matcher("foo").find()
+            && pattern5.matcher("foo").find()
+            && pattern6.matcher("foo").find()
+            && pattern7.matcher("foo").find()
+            && pattern8.matcher("foo").find();
     }
 }

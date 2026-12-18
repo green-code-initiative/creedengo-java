@@ -26,6 +26,7 @@ import javax.annotation.Nonnull;
 import org.sonar.check.Rule;
 import org.sonar.plugins.java.api.IssuableSubscriptionVisitor;
 import org.sonar.plugins.java.api.semantic.MethodMatchers;
+import org.sonar.plugins.java.api.tree.Arguments;
 import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
 import org.sonar.plugins.java.api.tree.MethodInvocationTree;
 import org.sonar.plugins.java.api.tree.MethodTree;
@@ -67,11 +68,16 @@ public class AvoidRegexPatternNotStatic extends IssuableSubscriptionVisitor {
 
         @Override
         public void visitMethodInvocation(@Nonnull MethodInvocationTree tree) {
-            if (PATTERN_COMPILE.matches(tree)) {
+            if (PATTERN_COMPILE.matches(tree) && isConstantRegex(tree.arguments())) {
                 reportIssue(tree, MESSAGE_RULE);
             } else {
                 super.visitMethodInvocation(tree);
             }
+        }
+
+        // An empty result can also mean that SonarJava does not resolve this form of constant.
+        private boolean isConstantRegex(Arguments arguments) {
+            return !arguments.isEmpty() && arguments.get(0).asConstant(String.class).isPresent();
         }
 
     }
