@@ -28,8 +28,7 @@ public class AvoidRegexPatternNotStaticValid4 {
     }
 
     public boolean regexFromParameter(String inputRegex) {
-        // Compliant : the regex is built from a parameter, it cannot be extracted into a static Pattern
-        final Pattern pattern = Pattern.compile("\"key\"\\s*:\\s" + inputRegex + ",");
+        final Pattern pattern = Pattern.compile("\"key\"\\s*:\\s" + inputRegex + ","); // Compliant : the regex depends on a parameter
         final Pattern pattern2 = Pattern.compile(inputRegex); // Compliant : the regex is a parameter
         final Pattern pattern3 = Pattern.compile(inputRegex, Pattern.CASE_INSENSITIVE); // Compliant : same, with flags
         return pattern.matcher("foo").find() && pattern2.matcher("foo").find() && pattern3.matcher("foo").find();
