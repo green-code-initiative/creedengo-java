@@ -70,8 +70,7 @@ public class AvoidRegexPatternNotStaticValid4 {
     }
 
     public boolean regexNestedInAnotherCall(String inputRegex) {
-        // Compliant : neither the outer call nor the nested one uses a compile-time constant
-        return Pattern.compile(inputRegex, Pattern.compile(inputRegex).flags()).matcher("foo").find();
+        return Pattern.compile(inputRegex, Pattern.compile(inputRegex).flags()).matcher("foo").find(); // Compliant : neither the outer call nor the nested one uses a compile-time constant
     }
 
     public boolean regexFromTransitiveFinalLocalVariable() {
@@ -81,7 +80,7 @@ public class AvoidRegexPatternNotStaticValid4 {
         // resolved only when it is the argument itself, not when it appears inside the initializer
         // of another one. Folding such a concatenation by hand is exactly what this check delegates
         // to the semantic API, so the case is knowingly left unreported.
-        final Pattern pattern = Pattern.compile(regex);
+        final Pattern pattern = Pattern.compile(regex); // Compliant : known limitation, the transitive final local variable is not resolved
         return pattern.matcher("foo").find();
     }
 }
