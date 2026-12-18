@@ -75,12 +75,7 @@ public class AvoidRegexPatternNotStatic extends IssuableSubscriptionVisitor {
             }
         }
 
-        /**
-         * A regex is worth extracting into a static {@link Pattern} only when it is known at compile
-         * time. {@code asConstant} resolves string literals, text blocks, constant fields and any
-         * concatenation of those, while returning empty as soon as the regex depends on a parameter,
-         * a variable or a method call (see issue #3).
-         */
+        // An empty result can also mean that SonarJava does not resolve this form of constant.
         private boolean isConstantRegex(Arguments arguments) {
             return !arguments.isEmpty() && arguments.get(0).asConstant(String.class).isPresent();
         }

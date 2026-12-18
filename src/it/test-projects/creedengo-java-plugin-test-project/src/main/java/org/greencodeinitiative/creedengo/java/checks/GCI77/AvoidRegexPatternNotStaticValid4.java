@@ -27,11 +27,10 @@ public class AvoidRegexPatternNotStaticValid4 {
         return "foo";
     }
 
-    public boolean regexFromParameter(String codeEpj) {
-        // Compliant : the regex is built from a parameter, it cannot be extracted into a static Pattern
-        final Pattern pattern = Pattern.compile("\"codeEpj\"\\s*:\\s" + codeEpj + ",");
-        final Pattern pattern2 = Pattern.compile(codeEpj); // Compliant : the regex is a parameter
-        final Pattern pattern3 = Pattern.compile(codeEpj, Pattern.CASE_INSENSITIVE); // Compliant : same, with flags
+    public boolean regexFromParameter(String inputRegex) {
+        final Pattern pattern = Pattern.compile("\"codeEpj\"\\s*:\\s" + inputRegex + ","); // Compliant : the regex depends on a parameter
+        final Pattern pattern2 = Pattern.compile(inputRegex); // Compliant : the regex is a parameter
+        final Pattern pattern3 = Pattern.compile(inputRegex, Pattern.CASE_INSENSITIVE); // Compliant : same, with flags
         return pattern.matcher("foo").find() && pattern2.matcher("foo").find() && pattern3.matcher("foo").find();
     }
 
