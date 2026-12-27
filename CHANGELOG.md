@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+### Deleted
+
+## [2.4.0] - 2026-12-27
+
+### Changed
+
 - [#234](https://github.com/green-code-initiative/creedengo-java/pull/234) Fix Maven CI compatibility with Maven 3.10 by using the pinned wrapper for builds and dependency submission, isolating integration-test Maven roots and the Failsafe classpath.
 - compatibility updates for SonarQube up to 26.11.0
 - upgrade internal librairies versions
@@ -25,8 +31,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#3](https://github.com/green-code-initiative/creedengo-java/issues/3) GCI77 - reduce false negatives: `Pattern.compile()` is flagged again when the regex is a `final` local variable initialized with a compile-time constant, such a variable being a constant variable in the JLS sense and the pattern remaining extractable into a `static final Pattern`
 - [#3](https://github.com/green-code-initiative/creedengo-java/issues/3) GCI77 - reduce false negatives: a `Pattern.compile()` nested inside another reported `Pattern.compile()` is now reported too, the subtree of a reported call being walked instead of skipped
 - [#3](https://github.com/green-code-initiative/creedengo-java/issues/3) GCI77 - add non-regression tests on the two-argument `Pattern.compile(String, int)` overload and on a `Pattern.compile()` nested in another call
-
-### Deleted
 
 ## [2.3.0] - 2026-09-23
 
